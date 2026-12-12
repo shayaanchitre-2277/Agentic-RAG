@@ -15,6 +15,7 @@ from contextlib import asynccontextmanager
 from typing import Callable
 
 from fastapi import FastAPI, Request, Response, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -22,6 +23,7 @@ from fastapi.responses import JSONResponse
 from backend.app.api.v1.conversations import router as conversations_router
 from backend.app.api.v1.documents import router as documents_router
 from backend.app.api.v1.health import router as health_router
+from backend.app.api.v1.retrieval import router as retrieval_router
 from backend.app.core.config import settings
 
 
@@ -135,7 +137,7 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
             "error": {
                 "code": "VALIDATION_ERROR",
                 "message": "Invalid request parameters or payload",
-                "details": exc.errors(),
+                "details": jsonable_encoder(exc.errors()),
                 "request_id": req_id,
             }
         },
@@ -148,3 +150,4 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
 app.include_router(health_router, prefix="/api/v1")
 app.include_router(conversations_router, prefix="/api/v1")
 app.include_router(documents_router, prefix="/api/v1")
+app.include_router(retrieval_router, prefix="/api/v1")

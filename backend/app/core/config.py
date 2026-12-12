@@ -46,6 +46,11 @@ class Settings(BaseSettings):
     EMBEDDING_DIMENSIONS: int = 384
     HF_CACHE_DIR: str = r"E:\Agentic Rag\.cache"
 
+    # Reranker Configuration (M2.2)
+    # Supports "fake" (offline/tests) or "cross_encoder"
+    RERANKER_PROVIDER: str = "fake"
+    RERANKER_MODEL: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

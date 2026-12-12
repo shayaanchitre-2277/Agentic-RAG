@@ -34,14 +34,17 @@ jobs:
 
       - name: Run Backend Unit Tests
         env:
+          PYTHONPATH: .
           LLM_PROVIDER: fake
+          EMBEDDING_PROVIDER: fake
+          RERANKER_PROVIDER: fake
           SUPABASE_URL: http://127.0.0.1:54321
           SUPABASE_ANON_KEY: placeholder-ci-anon-key
           SUPABASE_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters-long
           SUPABASE_JWT_ALGORITHM: HS256
           GEMINI_API_KEY: ""
           LANGFUSE_ENABLED: "false"
-        run: pytest backend/tests -v -m "not integration"
+        run: python -m pytest -v -m "not integration"
 
   frontend-test-and-build:
     name: Frontend Test & Build
