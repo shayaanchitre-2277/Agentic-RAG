@@ -39,6 +39,13 @@ class Settings(BaseSettings):
     LANGFUSE_SECRET_KEY: Optional[str] = None
     LANGFUSE_HOST: str = "https://cloud.langfuse.com"
 
+    # Embedding & RAG Configuration (M2.1)
+    # Supports "fake" (offline/tests) or "local" / "sentence_transformers"
+    EMBEDDING_PROVIDER: str = "fake"
+    EMBEDDING_MODEL: str = "BAAI/bge-small-en-v1.5"
+    EMBEDDING_DIMENSIONS: int = 384
+    HF_CACHE_DIR: str = r"E:\Agentic Rag\.cache"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",
