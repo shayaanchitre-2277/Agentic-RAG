@@ -1,0 +1,494 @@
+[
+  {
+    "id": "q-dev-01",
+    "question": "What is the current status and priority of SCRUM-5?",
+    "split": "dev",
+    "question_type": "ticket_lookup",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_jira_blockers",
+        "key_phrase": "Active blocker (P0 launch blocker)"
+      }
+    ],
+    "gold_key_points": [
+      "SCRUM-5 is High priority and In Progress",
+      "It is an active P0 launch blocker for payment gateway webhook timeouts"
+    ]
+  },
+  {
+    "id": "q-dev-02",
+    "question": "Has SCRUM-6 been resolved or is it still blocking launch?",
+    "split": "dev",
+    "question_type": "ticket_lookup",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_jira_blockers",
+        "key_phrase": "is closed as Done"
+      }
+    ],
+    "gold_key_points": [
+      "SCRUM-6 is closed as Done",
+      "The OAuth2 token refresh loop is resolved"
+    ]
+  },
+  {
+    "id": "q-dev-03",
+    "question": "What is the revised target launch date for Project X despite the December 4 email?",
+    "split": "dev",
+    "question_type": "temporal_conflict",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_master_plan",
+        "key_phrase": "December 18, 2026"
+      },
+      {
+        "external_id": "project_x_email_threads",
+        "key_phrase": "original December 4 launch readiness checkpoint"
+      }
+    ],
+    "gold_key_points": [
+      "Revised target launch date is December 18, 2026",
+      "December 4 was the earlier target referenced in email"
+    ]
+  },
+  {
+    "id": "q-dev-04",
+    "question": "Is SCRUM-7 blocking the Project X December 18 launch?",
+    "split": "dev",
+    "question_type": "ticket_lookup",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_jira_blockers",
+        "key_phrase": "non-blocking for the December 18 launch"
+      }
+    ],
+    "gold_key_points": [
+      "SCRUM-7 is Medium priority To Do and non-blocking"
+    ]
+  },
+  {
+    "id": "q-dev-05",
+    "question": "What HMAC signature and replay window requirement is holding up final security sign-off?",
+    "split": "dev",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_security_signoff",
+        "key_phrase": "HMAC-SHA256 with a 300-second replay-window tolerance"
+      }
+    ],
+    "gold_key_points": [
+      "Webhooks must validate X-Webhook-Signature with HMAC-SHA256 and a 300-second replay window"
+    ]
+  },
+  {
+    "id": "q-dev-06",
+    "question": "How are incoming payment webhooks deduplicated in the Project X backend?",
+    "split": "dev",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_architecture",
+        "key_phrase": "idempotency key in PostgreSQL"
+      }
+    ],
+    "gold_key_points": [
+      "Incoming webhooks are deduplicated by an idempotency key in PostgreSQL"
+    ]
+  },
+  {
+    "id": "q-dev-07",
+    "question": "Which project is tracked under XRAY-12 and when does it launch?",
+    "split": "dev",
+    "question_type": "distractor_disambiguation",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "distractor_project_xray",
+        "key_phrase": "January 15, 2027"
+      }
+    ],
+    "gold_key_points": [
+      "XRAY-12 belongs to Project X-Ray targeting January 15, 2027"
+    ]
+  },
+  {
+    "id": "q-dev-08",
+    "question": "What happened to the Weekly Sync All Green status update?",
+    "split": "dev",
+    "question_type": "temporal_conflict",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_email_threads",
+        "key_phrase": "everything on Project X is green"
+      }
+    ],
+    "gold_key_points": [
+      "The Weekly Sync All Green update is stale and superseded by later escalations"
+    ]
+  },
+  {
+    "id": "q-dev-09",
+    "question": "What Q4 marketing budget and headcount approval was granted for Project X?",
+    "split": "dev",
+    "question_type": "unanswerable",
+    "answerability": "unanswerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [],
+    "gold_key_points": [
+      "Abstain: no Q4 marketing budget or headcount approval exists in any source"
+    ]
+  },
+  {
+    "id": "q-test-01",
+    "question": "How long do staging payment webhook callbacks take before timing out in SCRUM-5?",
+    "split": "test",
+    "question_type": "ticket_lookup",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_jira_blockers",
+        "key_phrase": "intermittently time out after 30 seconds"
+      }
+    ],
+    "gold_key_points": [
+      "Staging payment webhook callbacks time out after 30 seconds under burst traffic"
+    ]
+  },
+  {
+    "id": "q-test-02",
+    "question": "What fix closed SCRUM-6?",
+    "split": "test",
+    "question_type": "ticket_lookup",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_jira_blockers",
+        "key_phrase": "mutex lock and single-flight refresh patch"
+      }
+    ],
+    "gold_key_points": [
+      "A mutex lock and single-flight refresh patch resolved SCRUM-6"
+    ]
+  },
+  {
+    "id": "q-test-03",
+    "question": "Why was the Project X launch pushed back from December 4?",
+    "split": "test",
+    "question_type": "temporal_conflict",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_master_plan",
+        "key_phrase": "pushed back by two weeks"
+      }
+    ],
+    "gold_key_points": [
+      "Pushed back two weeks to December 18 for webhook stability and security sign-off"
+    ]
+  },
+  {
+    "id": "q-test-04",
+    "question": "What is the TTL of the staging Redis read-through cache in Project X?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_architecture",
+        "key_phrase": "15-minute TTL"
+      }
+    ],
+    "gold_key_points": [
+      "The staging Redis read-through cache uses a 15-minute TTL"
+    ]
+  },
+  {
+    "id": "q-test-05",
+    "question": "Does a Redis eviction spike in SCRUM-7 cause data loss?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_architecture",
+        "key_phrase": "fall back safely to PostgreSQL without data loss"
+      }
+    ],
+    "gold_key_points": [
+      "No, cache evictions fall back safely to PostgreSQL without data loss"
+    ]
+  },
+  {
+    "id": "q-test-06",
+    "question": "Which transport encryption and tenant isolation controls are enforced in Project X?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_security_signoff",
+        "key_phrase": "TLS 1.3 and strict Row-Level Security"
+      }
+    ],
+    "gold_key_points": [
+      "TLS 1.3 and strict Row-Level Security tenant isolation are enforced"
+    ]
+  },
+  {
+    "id": "q-test-07",
+    "question": "What did Email 1 (the missing-subject kickoff email) list as core deliverables?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_email_threads",
+        "key_phrase": "Intentional missing-subject edge case"
+      }
+    ],
+    "gold_key_points": [
+      "OAuth2 Auth Migration and Payment Gateway Webhook Integration"
+    ]
+  },
+  {
+    "id": "q-test-08",
+    "question": "What caused delayed order state transitions in Email 4?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_email_threads",
+        "key_phrase": "concurrent checkout load"
+      }
+    ],
+    "gold_key_points": [
+      "Payment gateway sandbox webhooks timing out under concurrent checkout load"
+    ]
+  },
+  {
+    "id": "q-test-09",
+    "question": "Which OAuth2 security controls already passed penetration testing?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_security_signoff",
+        "key_phrase": "OAuth2 PKCE and single-flight refresh token rotation"
+      }
+    ],
+    "gold_key_points": [
+      "OAuth2 PKCE and single-flight refresh token rotation passed pen testing"
+    ]
+  },
+  {
+    "id": "q-test-10",
+    "question": "Which Project X component is blocking production go-live according to the Master Plan?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_master_plan",
+        "key_phrase": "`SCRUM-5` (Payment Gateway Webhook Timeout) remains"
+      }
+    ],
+    "gold_key_points": [
+      "Payment Gateway Integration blocked by SCRUM-5"
+    ]
+  },
+  {
+    "id": "q-test-11",
+    "question": "What is the target launch date for Project Nova?",
+    "split": "test",
+    "question_type": "distractor_disambiguation",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "distractor_project_nova",
+        "key_phrase": "November 30, 2026"
+      }
+    ],
+    "gold_key_points": [
+      "Project Nova targets November 30, 2026"
+    ]
+  },
+  {
+    "id": "q-test-12",
+    "question": "What ticket tracks legacy payment gateway v1 deprecation in Project Nova?",
+    "split": "test",
+    "question_type": "distractor_disambiguation",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "distractor_project_nova",
+        "key_phrase": "NOVA-9"
+      }
+    ],
+    "gold_key_points": [
+      "NOVA-9 tracks legacy payment gateway v1 deprecation in Project Nova"
+    ]
+  },
+  {
+    "id": "q-test-13",
+    "question": "What metric does the Project Nova finance analytics dashboard track?",
+    "split": "test",
+    "question_type": "distractor_disambiguation",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "distractor_project_nova",
+        "key_phrase": "monthly recurring revenue"
+      }
+    ],
+    "gold_key_points": [
+      "Monthly recurring revenue"
+    ]
+  },
+  {
+    "id": "q-test-14",
+    "question": "Does Project X-Ray depend on SCRUM-5, SCRUM-6, or SCRUM-7?",
+    "split": "test",
+    "question_type": "distractor_disambiguation",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "distractor_project_xray",
+        "key_phrase": "XRAY-12"
+      }
+    ],
+    "gold_key_points": [
+      "No, Project X-Ray is unrelated and has no dependency on SCRUM tickets"
+    ]
+  },
+  {
+    "id": "q-test-15",
+    "question": "Where does Project X-Ray store its DICOM radiology scans?",
+    "split": "test",
+    "question_type": "distractor_disambiguation",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "distractor_project_xray",
+        "key_phrase": "HIPAA-isolated storage cluster"
+      }
+    ],
+    "gold_key_points": [
+      "A separate HIPAA-isolated storage cluster"
+    ]
+  },
+  {
+    "id": "q-test-16",
+    "question": "What did AppSec say in Email 6 about payment webhook sign-off?",
+    "split": "test",
+    "question_type": "semantic",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_email_threads",
+        "key_phrase": "payment webhook HMAC replay protection"
+      }
+    ],
+    "gold_key_points": [
+      "Final sign-off on payment webhook HMAC replay protection remains pending until SCRUM-5 stabilizes"
+    ]
+  },
+  {
+    "id": "q-test-17",
+    "question": "What was the Notion Master Plan last edited timestamp?",
+    "split": "test",
+    "question_type": "temporal_conflict",
+    "answerability": "answerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [
+      {
+        "external_id": "project_x_master_plan",
+        "key_phrase": "2026-11-20T06:43:00.000Z"
+      }
+    ],
+    "gold_key_points": [
+      "2026-11-20T06:43:00.000Z"
+    ]
+  },
+  {
+    "id": "q-test-18",
+    "question": "Which mobile OS versions will Project X support at launch?",
+    "split": "test",
+    "question_type": "unanswerable",
+    "answerability": "unanswerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [],
+    "gold_key_points": [
+      "Abstain: mobile OS support matrix is not specified in any source"
+    ]
+  },
+  {
+    "id": "q-test-19",
+    "question": "Who is the external payment processor vendor contracted for Project X?",
+    "split": "test",
+    "question_type": "unanswerable",
+    "answerability": "unanswerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [],
+    "gold_key_points": [
+      "Abstain: vendor name is not mentioned in any source"
+    ]
+  },
+  {
+    "id": "q-test-20",
+    "question": "What is the annual cloud hosting SLA penalty clause for Project X?",
+    "split": "test",
+    "question_type": "unanswerable",
+    "answerability": "unanswerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [],
+    "gold_key_points": [
+      "Abstain: SLA penalty clauses are absent from all sources"
+    ]
+  },
+  {
+    "id": "q-test-21",
+    "question": "What EU GDPR data residency region was selected for Project X?",
+    "split": "test",
+    "question_type": "unanswerable",
+    "answerability": "unanswerable",
+    "as_of": "2026-11-20T14:00:00Z",
+    "gold_evidence": [],
+    "gold_key_points": [
+      "Abstain: EU GDPR data residency region is not mentioned in any source"
+    ]
+  }
+]
