@@ -14,5 +14,5 @@ ignore = [
 ]
 
 [tool.ruff.lint.isort]
-known-first-party = ["backend"]
+known-first-party = ["backend", "evaluation"]
 

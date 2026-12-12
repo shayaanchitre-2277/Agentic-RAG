@@ -6,7 +6,7 @@ Strict Security:
   - SUPABASE_SERVICE_ROLE_KEY is strictly excluded from request-path settings.
 """
 
-from typing import Optional
+from typing import Literal, Optional
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -50,6 +50,11 @@ class Settings(BaseSettings):
     # Supports "fake" (offline/tests) or "cross_encoder"
     RERANKER_PROVIDER: str = "fake"
     RERANKER_MODEL: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
+
+    # Pipeline & System A Configuration (M2.3)
+    PIPELINE: Literal["direct", "system_a"] = "system_a"
+    SYSTEM_A_TOP_K: int = 5
+    SYSTEM_A_STRATEGY: Literal["dense", "keyword", "hybrid", "hybrid_rerank"] = "hybrid_rerank"
 
     model_config = SettingsConfigDict(
         env_file=".env",

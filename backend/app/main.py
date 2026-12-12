@@ -22,6 +22,7 @@ from fastapi.responses import JSONResponse
 
 from backend.app.api.v1.conversations import router as conversations_router
 from backend.app.api.v1.documents import router as documents_router
+from backend.app.api.v1.evidence import router as evidence_router
 from backend.app.api.v1.health import router as health_router
 from backend.app.api.v1.retrieval import router as retrieval_router
 from backend.app.core.config import settings
@@ -151,3 +152,4 @@ app.include_router(health_router, prefix="/api/v1")
 app.include_router(conversations_router, prefix="/api/v1")
 app.include_router(documents_router, prefix="/api/v1")
 app.include_router(retrieval_router, prefix="/api/v1")
+app.include_router(evidence_router, prefix="/api/v1")

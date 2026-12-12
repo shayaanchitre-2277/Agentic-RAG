@@ -10,10 +10,13 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
+from backend.app.core.config import settings
 from backend.app.core.security import AuthenticatedUser, get_current_user
 from backend.app.db.client import get_user_db
 from backend.app.llm.base import LLMClient, LLMMessage, LLMRequest
 from backend.app.llm.registry import get_llm_client
+from backend.app.rag.embedding import EmbeddingClient, get_embedder
+from backend.app.rag.rerank import Reranker, get_reranker
 from backend.app.schemas.conversations import (
     ConversationCreate,
     ConversationDetailResponse,
@@ -21,6 +24,8 @@ from backend.app.schemas.conversations import (
     MessageCreate,
     MessagePostResponse,
 )
+from backend.app.schemas.evidence import MessageCitationResponse
+from evaluation.systems.A_conventional.pipeline import SystemAPipeline
 from supabase import Client
 
 router = APIRouter(prefix="/conversations", tags=["Conversations"])
@@ -156,6 +161,8 @@ async def post_message(
     current_user: AuthenticatedUser = Depends(get_current_user),
     db: Client = Depends(get_user_db),
     llm: LLMClient = Depends(get_llm_client),
+    embedder: EmbeddingClient = Depends(get_embedder),
+    reranker: Reranker = Depends(get_reranker),
 ):
     # 1. Verify that the conversation exists and belongs to the authenticated user
     conv_res = (
@@ -186,12 +193,14 @@ async def post_message(
     user_message = user_msg_res.data[0]
     user_message_id = user_message["id"]
 
-    # 3. Create a runs row (status="running", pipeline="walking_skeleton")
+    # 3. Create a runs row (status="running")
+    active_pipeline = settings.PIPELINE
+    run_pipeline_name = "system_a" if active_pipeline == "system_a" else "walking_skeleton"
     run_insert_data = {
         "conversation_id": str(conversation_id),
         "message_id": user_message_id,
         "user_id": str(current_user.user_id),
-        "pipeline": "walking_skeleton",
+        "pipeline": run_pipeline_name,
         "status": "running",
     }
     run_res = db.table("runs").insert(run_insert_data).execute()
@@ -217,16 +226,36 @@ async def post_message(
         for m in (history_res.data or [])
     ]
 
-    # 5. Call LLM generate
-    llm_request = LLMRequest(
-        messages=messages_history,
-        role_name="assistant",
-        user_id=str(current_user.user_id),
-        session_id=str(conversation_id),
-    )
-
+    # 5. Generate reply via System A or direct LLM pipeline
+    cited_chunks = {}
+    system_a_pipeline = None
     try:
-        llm_result = await llm.generate(llm_request)
+        if active_pipeline == "system_a":
+            system_a_pipeline = SystemAPipeline(
+                db=db,
+                llm=llm,
+                embedder=embedder,
+                reranker=reranker,
+                top_k=settings.SYSTEM_A_TOP_K,
+                strategy=settings.SYSTEM_A_STRATEGY,
+            )
+            sys_a_result = await system_a_pipeline.run(
+                query=payload.content,
+                user_id=current_user.user_id,
+                conversation_id=conversation_id,
+                history=messages_history,
+                run_id=run_id,
+            )
+            llm_result = sys_a_result.llm_result
+            cited_chunks = sys_a_result.cited_chunks
+        else:
+            llm_request = LLMRequest(
+                messages=messages_history,
+                role_name="assistant",
+                user_id=str(current_user.user_id),
+                session_id=str(conversation_id),
+            )
+            llm_result = await llm.generate(llm_request)
     except Exception as exc:
         # On failure: update run status to failed with clean error message
         db.table("runs").update({
@@ -255,7 +284,17 @@ async def post_message(
         )
     assistant_message = asst_msg_res.data[0]
 
-    # 7. Update run to completed with token and cost metrics
+    # 7. Persist immutable retrieved_items & evidence_links for cited chunks
+    citations: List[MessageCitationResponse] = []
+    if system_a_pipeline is not None and cited_chunks:
+        citations = system_a_pipeline.persist_citations(
+            user_id=current_user.user_id,
+            run_id=run_id,
+            message_id=assistant_message["id"],
+            cited_chunks=cited_chunks,
+        )
+
+    # 8. Update run to completed with token and cost metrics
     db.table("runs").update({
         "status": "completed",
         "total_tokens": llm_result.total_tokens,
@@ -264,7 +303,7 @@ async def post_message(
         "completed_at": "now()",
     }).eq("id", run_id).execute()
 
-    # 8. Touch conversation updated_at
+    # 9. Touch conversation updated_at
     db.table("conversations").update({"updated_at": "now()"}).eq(
         "id", str(conversation_id)
     ).execute()
@@ -273,4 +312,5 @@ async def post_message(
         user_message=user_message,
         assistant_message=assistant_message,
         run_id=UUID(run_id),
+        citations=citations,
     )

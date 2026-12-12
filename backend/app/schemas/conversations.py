@@ -8,6 +8,8 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from backend.app.schemas.evidence import MessageCitationResponse
+
 # --- Message Schemas ---
 
 class MessageCreate(BaseModel):
@@ -30,6 +32,7 @@ class MessagePostResponse(BaseModel):
     user_message: MessageResponse
     assistant_message: MessageResponse
     run_id: UUID
+    citations: List[MessageCitationResponse] = Field(default_factory=list)
 
 
 # --- Conversation Schemas ---
