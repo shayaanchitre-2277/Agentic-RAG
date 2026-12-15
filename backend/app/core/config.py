@@ -27,11 +27,13 @@ class Settings(BaseSettings):
     SUPABASE_JWT_ALGORITHM: str = "HS256"
     SUPABASE_JWKS_URL: Optional[str] = None
 
-    # LLM Provider Configuration (M1.3)
-    # Supports "gemini" (default) or "fake" (for testing/cost-free operation)
+    # LLM Provider Configuration (M1.3, M3.1)
+    # Supports "gemini" (default), "openai", or "fake" (for testing/cost-free operation)
     LLM_PROVIDER: str = "gemini"
     GEMINI_API_KEY: Optional[str] = ""
     GEMINI_DEFAULT_MODEL: str = "gemini-3.8-flash"
+    OPENAI_API_KEY: Optional[str] = ""
+    MODELS_CONFIG_PATH: str = "backend/config/models.yaml"
 
     # Langfuse Observability & Tracing (M1.3)
     LANGFUSE_ENABLED: bool = True

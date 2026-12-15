@@ -9,13 +9,8 @@ from typing import Optional
 
 from backend.app.core.config import settings
 from backend.app.llm.base import LLMClient, LLMRequest, LLMResult
+from backend.app.llm.pricing import estimate_cost_usd
 from backend.app.observability.tracing import trace_generation
-
-# Standard pricing for gemini-3.8-flash (per million tokens)
-# Input: $0.10 / 1M tokens ($0.00000010 per token)
-# Output: $0.40 / 1M tokens ($0.00000040 per token)
-GEMINI_FLASH_INPUT_COST = 0.10 / 1_000_000
-GEMINI_FLASH_OUTPUT_COST = 0.40 / 1_000_000
 
 
 class GeminiClient(LLMClient):
@@ -77,7 +72,7 @@ class GeminiClient(LLMClient):
             output_tokens = getattr(usage_meta, "candidates_token_count", 0) if usage_meta else len(text_content.split())
             total_tokens = getattr(usage_meta, "total_token_count", input_tokens + output_tokens) if usage_meta else (input_tokens + output_tokens)
 
-            cost_usd = (input_tokens * GEMINI_FLASH_INPUT_COST) + (output_tokens * GEMINI_FLASH_OUTPUT_COST)
+            cost_usd = estimate_cost_usd(model_name, input_tokens, output_tokens)
 
             # Emit trace
             trace_id = trace_generation(

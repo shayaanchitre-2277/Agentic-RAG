@@ -1,0 +1,52 @@
+# Role-to-Model Registry Configuration (Phase 3, M3.1)
+# Swapping any role's provider or model requires only a one-line edit here.
+# Guardrail: `judge` must differ from `synthesiser` (provider, model) in production.
+
+roles:
+  default:
+    provider: gemini
+    model: gemini-3.8-flash
+    temperature: 0.2
+    max_tokens: 1024
+
+  assistant:
+    provider: gemini
+    model: gemini-3.8-flash
+    temperature: 0.2
+    max_tokens: 2048
+
+  planner:
+    provider: gemini
+    model: gemini-3.8-flash
+    temperature: 0.2
+    max_tokens: 2048
+
+  researcher:
+    provider: gemini
+    model: gemini-3.8-flash
+    temperature: 0.1
+    max_tokens: 2048
+
+  verifier:
+    provider: gemini
+    model: gemini-3.8-flash
+    temperature: 0.0
+    max_tokens: 1024
+
+  synthesiser:
+    provider: gemini
+    model: gemini-3.8-flash
+    temperature: 0.2
+    max_tokens: 2048
+
+  judge:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.0
+    max_tokens: 1024
+
+  embedder:
+    provider: local
+    model: BAAI/bge-small-en-v1.5
+    temperature: 0.0
+    max_tokens: 512

@@ -3,7 +3,7 @@ Core Pydantic models and Abstract Base Class for LLM providers.
 """
 
 from abc import ABC, abstractmethod
-from typing import List, Literal, Optional
+from typing import Any, Dict, List, Literal, Optional
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -19,6 +19,10 @@ class LLMRequest(BaseModel):
     model: Optional[str] = Field(default=None, description="Optional override for model ID")
     temperature: float = Field(default=0.2, ge=0.0, le=2.0)
     max_tokens: int = Field(default=1024, ge=1, le=8192)
+    response_format: Optional[Dict[str, Any]] = Field(
+        default=None,
+        description="Optional structured output format (e.g. {'type': 'json_object'})",
+    )
     user_id: Optional[str] = None
     session_id: Optional[str] = None
 
